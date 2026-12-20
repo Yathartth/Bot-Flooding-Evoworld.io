@@ -229,8 +229,8 @@ CREDITS
 
 Built on the shoulders of two absolute legends:
 
-- debijt (lastmen)
-- yatharth 
+- debijt (dc : yoyoyo_chaper , fluorine.xd)
+- yatharth (dc : yatharthhxd , chlorine.xd) 
 Thanks lads.
 
 LICENSE
