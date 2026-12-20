@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>evoworld fleet</title>
+<style>
+    body { background:#111; color:#ddd; font-family:ui-monospace,Menlo,monospace; margin:24px; }
+    h1 { font-size:18px; color:#7ee787; }
+    .stats { display:flex; gap:24px; margin-bottom:20px; }
+    .stat { background:#1c1c1c; padding:12px 18px; border-radius:6px; }
+    .stat b { display:block; font-size:22px; color:#7ee787; }
+    table { width:100%; border-collapse:collapse; }
+    th, td { text-align:left; padding:6px 10px; border-bottom:1px solid #222; font-size:13px; }
+    th { color:#8b949e; }
+</style>
+</head>
+<body>
+<h1>evoworld fleet</h1>
+<div class="stats">
+    <div class="stat">accounts <b id="total">0</b></div>
+    <div class="stat">proxies alive <b id="alive">0</b></div>
+    <div class="stat">proxies dead <b id="dead">0</b></div>
+</div>
+<table>
+    <thead>
+        <tr><th>accountId</th><th>username</th><th>type</th><th>region</th><th>createdAt</th></tr>
+    </thead>
+    <tbody id="rows"></tbody>
+</table>
+<script>
+async function refresh() {
+    const r = await fetch('/api/stats');
+    const d = await r.json();
+    document.getElementById('total').textContent = d.totalAccounts;
+    document.getElementById('alive').textContent = d.activeProxies;
+    document.getElementById('dead').textContent = d.deadProxies;
+    document.getElementById('rows').innerHTML = d.accounts.map(a => `
+        <tr>
+            <td>${a.accountId ?? ''}</td>
+            <td>${a.username ?? ''}</td>
+            <td>${a.type ?? ''}</td>
+            <td>${a.region ?? ''}</td>
+            <td>${a.createdAt ?? ''}</td>
+        </tr>
+    `).join('');
+}
+refresh();
+setInterval(refresh, 5000);
+</script>
+</body>
+</html>

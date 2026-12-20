@@ -1,0 +1,16 @@
+node_modules/
+.env
+.env.*
+*.log
+
+# Private data
+data/
+accounts.json
+guest*.json
+proxies*.json
+proxies*.txt
+peak_keys.txt
+
+# Local files
+.DS_Store
+Thumbs.db
